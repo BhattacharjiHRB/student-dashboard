@@ -16,7 +16,18 @@ function StudentCard({
   return (
     <div className="student-card">
       <div className="card-header">
-        <img src={avatar} alt={name} className="student-avatar" />
+        {avatar ? (
+          <img src={avatar} alt={name} className="student-avatar" />
+        ) : (
+          <img
+            src={
+              "https://unsplash.com/photos/a-man-with-a-red-hoodie-is-standing-in-front-of-a-white-background-9L5KQwOtRrQ"
+            }
+            alt={name}
+            className="student-avatar"
+          />
+        )}
+
         <div className="student-info">
           <h3 className="student-name">{name}</h3>
           <p className="student-id">ID: {id}</p>
