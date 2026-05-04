@@ -11,6 +11,14 @@
   transition: all 0.2s ease;
 }
 
+/* DARK MODE */
+
+.dark.stat-badge {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+  border-color: #475569;
+}
+
+/* Hover (light mode) */
 .stat-badge:hover {
   background: linear-gradient(
     135deg,
@@ -21,6 +29,13 @@
   box-shadow: var(--shadow-md);
 }
 
+/* Hover (dark mode override for better contrast) */
+.dark .stat-badge:hover {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+  color: white;
+}
+
+/* LABEL */
 .stat-label {
   font-size: var(--font-size-xs);
   color: var(--text-secondary);
@@ -30,16 +45,25 @@
   font-weight: 600;
 }
 
-.stat-badge:hover .stat-label {
-  color: rgba(255, 255, 255, 0.9);
+/* DARK MODE LABEL */
+.dark .stat-label {
+  color: #94a3b8;
 }
 
+/* VALUE */
 .stat-value {
   font-size: var(--font-size-xl);
   font-weight: 700;
   color: var(--primary-color);
 }
 
+/* DARK MODE VALUE */
+.dark .stat-value {
+  color: #e2e8f0;
+}
+
+/* HOVER TEXT STATES */
+.stat-badge:hover .stat-label,
 .stat-badge:hover .stat-value {
   color: white;
 }

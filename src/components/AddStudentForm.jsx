@@ -1,9 +1,8 @@
-import PropTypes from "prop-types";
 import { useContext, useState } from "react";
 import { StudentContext } from "../contexts/StudentContext";
 import "../styles/AddStudentForm.css";
 
-function AddStudentForm({ onSuccess }) {
+function AddStudentForm() {
   const { addStudent, students } = useContext(StudentContext);
   const [formData, setFormData] = useState({
     name: "",
@@ -14,6 +13,7 @@ function AddStudentForm({ onSuccess }) {
   });
 
   const [errors, setErrors] = useState({});
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const validateForm = () => {
     const newErrors = {};
@@ -24,9 +24,7 @@ function AddStudentForm({ onSuccess }) {
 
     if (!formData.id.trim()) {
       newErrors.id = "Student ID is required";
-    } else if (!/^\d+$/.test(formData.id)) {
-      newErrors.id = "Student ID must be numeric";
-    } else if (students.some((s) => s.id === formData.id)) {
+    } else if (students.some((s) => s.id === `STU${formData.id}`)) {
       newErrors.id = "Student ID must be unique";
     }
 
@@ -98,7 +96,8 @@ function AddStudentForm({ onSuccess }) {
     setErrors({});
 
     if (onSuccess) {
-      onSuccess();
+      setShowSuccess(true);
+      setTimeout(() => setShowSuccess(false), 3000);
     }
   };
 
@@ -191,12 +190,11 @@ function AddStudentForm({ onSuccess }) {
       <button type="submit" className="form-submit-btn">
         Add Student
       </button>
+      {showSuccess && (
+        <div className="success-toast">Student added successfully!</div>
+      )}
     </form>
   );
 }
-
-AddStudentForm.propTypes = {
-  onSuccess: PropTypes.func,
-};
 
 export default AddStudentForm;

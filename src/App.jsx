@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import AddStudentForm from "./components/AddStudentForm";
 import DashboardHeader from "./components/DashboardHeader";
 import LoadingSpinner from "./components/LoadingSpinner";
 import SearchBar from "./components/SearchBar";
@@ -59,10 +60,85 @@ const INITIAL_STUDENT_DATA = [
       { name: "Computer Vision", color: "#14b8a6" },
     ],
   },
+
+  // 🔽 NEW DATA
+
+  {
+    id: "STU005",
+    name: "Emma Wilson",
+    avatar:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+    gpa: 3.5,
+    major: "Information Technology",
+    courses: [
+      { name: "Networking", color: "#10b981" },
+      { name: "Cyber Security", color: "#ef4444" },
+    ],
+  },
+  {
+    id: "STU006",
+    name: "Liam Brown",
+    avatar:
+      "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&h=100&fit=crop",
+    gpa: 3.2,
+    major: "Mechanical Engineering",
+    courses: [
+      { name: "Thermodynamics", color: "#f59e0b" },
+      { name: "Fluid Mechanics", color: "#6366f1" },
+    ],
+  },
+  {
+    id: "STU007",
+    name: "Olivia Martinez",
+    avatar:
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&h=100&fit=crop",
+    gpa: 3.95,
+    major: "Mathematics",
+    courses: [
+      { name: "Linear Algebra", color: "#14b8a6" },
+      { name: "Statistics", color: "#ec4899" },
+    ],
+  },
+  {
+    id: "STU008",
+    name: "Noah Anderson",
+    avatar:
+      "https://images.unsplash.com/photo-1502767089025-6572583495b0?w=100&h=100&fit=crop",
+    gpa: 3.4,
+    major: "Physics",
+    courses: [
+      { name: "Quantum Mechanics", color: "#6366f1" },
+      { name: "Optics", color: "#10b981" },
+    ],
+  },
+  {
+    id: "STU009",
+    name: "Sophia Taylor",
+    avatar:
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+    gpa: 3.85,
+    major: "Business Administration",
+    courses: [
+      { name: "Marketing", color: "#ec4899" },
+      { name: "Finance", color: "#f59e0b" },
+    ],
+  },
+  {
+    id: "STU010",
+    name: "James Thomas",
+    avatar:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop",
+    gpa: 3.1,
+    major: "Civil Engineering",
+    courses: [
+      { name: "Structural Analysis", color: "#14b8a6" },
+      { name: "Construction Mgmt", color: "#6366f1" },
+    ],
+  },
 ];
 
 const headerNavItems = [
-  { label: "Home", href: "#" },
+  { label: "Home", href: "/" },
   { label: "Students", href: "#" },
   { label: "Courses", href: "#" },
   { label: "Reports", href: "#" },
@@ -75,7 +151,6 @@ function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("default");
   const [favorites, setFavorites] = useState([]);
-
   // Simulated API Fetch with 1.5s delay
   useEffect(() => {
     const fetchStudents = () => {
@@ -216,7 +291,16 @@ function App() {
           </p>
         </div>
       )}
+      <div
+        style={{
+          margin: "30px",
+          padding: "20px",
 
+          borderRadius: "8px",
+        }}
+      >
+        <AddStudentForm />
+      </div>
       <footer className="footer">
         <p>&copy; 2024 Student Dashboard. All rights reserved.</p>
       </footer>
