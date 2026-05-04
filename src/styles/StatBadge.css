@@ -12,8 +12,7 @@
 }
 
 /* DARK MODE */
-
-.dark.stat-badge {
+[data-theme="dark"] .stat-badge {
   background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
   border-color: #475569;
 }

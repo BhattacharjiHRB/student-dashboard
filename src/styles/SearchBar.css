@@ -76,7 +76,7 @@
   color: #666;
 }
 
-@media (prefers-color-scheme: dark) {
+[data-theme="dark"] {
   .search-result-item {
     border-bottom: 1px solid #2e303a;
   }
